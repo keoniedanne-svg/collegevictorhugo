@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recrutement - Collège Victor Hugo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e3a8a);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+color:white;
+}
+.form-container{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:25px;
+width:500px;
+box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+outline:none;
+}
+textarea{
+resize:none;
+height:80px;
+}
+button{
+width:100%;
+padding:15px;
+background:#38bdf8;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+background:#0ea5e9;
+transform:scale(1.03);
+}
+#message{
+margin-top:15px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+<h2>Formulaire de Recrutement</h2>
+
+<form id="form">
+
+<input type="text" id="nomrp" placeholder="Nom RP" required>
+<input type="text" id="prenomrp" placeholder="Prénom RP" required>
+<input type="number" id="age" placeholder="Âge IRL" required>
+
+<select id="poste" required>
+<option value="">Poste souhaité</option>
+<option>Professeur</option>
+<option>Membre de la direction</option>
+<option>AED</option>
+<option>CPE</option>
+</select>
+
+<textarea id="motivation" placeholder="Vos motivations" required></textarea>
+<textarea id="pourquoi" placeholder="Pourquoi vous et pas un autre ?" required></textarea>
+
+<button type="submit">Envoyer la candidature</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+const webhookURL = "https://discord.com/api/webhooks/1478469787007848511/LGt57eTozLt0X7bSiqGLfpKpYi4TYiiNbe3zlQ3R8zFf6G-fHQwoGuMQqvC7rOQHj1aJ";
+
+document.getElementById("form").addEventListener("submit", function(e){
+e.preventDefault();
+
+const data = {
+nomrp: document.getElementById("nomrp").value,
+prenomrp: document.getElementById("prenomrp").value,
+age: document.getElementById("age").value,
+poste: document.getElementById("poste").value,
+motivation: document.getElementById("motivation").value,
+pourquoi: document.getElementById("pourquoi").value
+};
+
+fetch(webhookURL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+content:`📩 Nouvelle Candidature
+
+👤 Nom RP : ${data.nomrp}
+👤 Prénom RP : ${data.prenomrp}
+🎂 Âge IRL : ${data.age}
+📌 Poste : ${data.poste}
+
+📝 Motivation :
+${data.motivation}
+
+⭐ Pourquoi lui/elle :
+${data.pourquoi}`
+})
+})
+.then(()=>{
+document.getElementById("message").innerText="✅ Candidature envoyée avec succès !";
+document.getElementById("form").reset();
+})
+.catch(()=>{
+document.getElementById("message").innerText="❌ Erreur lors de l'envoi.";
+});
+});
+</script>
+
+</body>
+</html>
